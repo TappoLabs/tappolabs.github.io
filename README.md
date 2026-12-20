@@ -10,7 +10,12 @@ Cloudflare Pages now. See **Deploying**.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | The whole site. No build step, no dependencies beyond Google Fonts. |
+| `index.html` | Studio page. No build step, no dependencies beyond Google Fonts. |
+| `tappo/index.html` | Tappo landing page (SoftwareApplication, Organization, BreadcrumbList JSON-LD). |
+| `tappo/features/index.html` | Tappo features page, one section per feature with Free/Pro availability. |
+| `tappo/faq/index.html` | Tappo FAQ (FAQPage + BreadcrumbList JSON-LD; every answer visible in the HTML). |
+| `tappo/tappo.css` | Styles shared by the three Tappo pages. |
+| `robots.txt`, `sitemap.xml` | Crawl rules and sitemap. Add new pages to the sitemap. |
 | `favicon.svg` | Studio mark — three dots, one per app. |
 | `assets/*.png` | App launcher icons (Tappo, adrift, Watercolor Sort). |
 | `app-ads.txt` | AdMob authorised-sellers file. Must stay at the domain root. |

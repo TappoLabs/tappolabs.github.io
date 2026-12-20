@@ -3,238 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tappo: Auto Clicker &amp; Tapper for Android</title>
-  <meta name="description" content="Tappo automates repetitive taps, swipes, and pinches on your Android device — a friendly assistive auto-clicker with recording, per-app profiles, and precise controls." />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Tappo: Auto Clicker &amp; Tapper for Android" />
-  <meta property="og:description" content="Automate repetitive taps, swipes, and pinches. A friendly assistive auto-clicker for Android." />
+  <title>Auto Tapper - Tappo | Auto Clicker for Android, No Root</title>
+  <meta name="description" content="Tappo is an Android auto clicker that automates taps, swipes and gestures without root, with multi-point taps, gesture recording and saved profiles." />
   <link rel="canonical" href="https://tappolabs.com/tappo/" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:site_name" content="TappoLabs" />
+  <meta property="og:title" content="Auto Tapper - Tappo | Auto Clicker for Android, No Root" />
+  <meta property="og:description" content="Tappo is an Android auto clicker that automates taps, swipes and gestures without root, with multi-point taps, gesture recording and saved profiles." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tappolabs.com/tappo/" />
   <meta property="og:image" content="https://tappolabs.com/tappo/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Auto Tapper - Tappo | Auto Clicker for Android, No Root" />
+  <meta name="twitter:description" content="Tappo is an Android auto clicker that automates taps, swipes and gestures without root, with multi-point taps, gesture recording and saved profiles." />
+  <meta name="twitter:image" content="https://tappolabs.com/tappo/icon.png" />
 
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="/tappo/icon.png" />
+  <link rel="apple-touch-icon" href="/tappo/icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --paper: #FBF7EF;
-      --paper2: #F3ECDD;
-      --ink: #1B1A17;
-      --coral: #FF6B5E;
-      --coral-dk: #E8503F;
-      --mint: #4FC7A6;
-      --sky: #5AA9E6;
-      --sun: #FFC24B;
-      --muted: #6b675f;
-      --card: #ffffff;
-      --shadow: 5px 5px 0 var(--ink);
-      --shadow-sm: 3px 3px 0 var(--ink);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "DM Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, .brand-name, .btn { font-family: "Fredoka", "DM Sans", sans-serif; }
-    a { color: var(--coral-dk); }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
-
-    /* ---- buttons ---- */
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--coral); color: #fff;
-      border: 2.5px solid var(--ink); border-radius: 14px;
-      padding: 13px 22px; font-size: 17px; font-weight: 600;
-      text-decoration: none; box-shadow: var(--shadow-sm);
-      transition: transform .12s ease, box-shadow .12s ease;
-      cursor: pointer;
-    }
-    .btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
-    .btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
-    .btn.ghost { background: #fff; color: var(--ink); }
-
-    /* ---- header ---- */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(251,247,239,.88); backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--ink);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 22px; max-width: 1040px; margin: 0 auto; }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
-    .brand img { width: 40px; height: 40px; border: 2px solid var(--ink); border-radius: 11px; box-shadow: 2px 2px 0 var(--ink); }
-    .brand-name { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
-    .nav .btn { padding: 9px 16px; font-size: 15px; }
-
-    /* ---- hero ---- */
-    .hero { position: relative; padding: 70px 0 40px; text-align: center; }
-    .hero-logo {
-      width: 118px; height: 118px; border: 3px solid var(--ink); border-radius: 30px;
-      box-shadow: var(--shadow); margin-bottom: 22px; animation: bob 3.5s ease-in-out infinite;
-    }
-    @keyframes bob { 0%,100%{ transform: translateY(0) rotate(-2deg);} 50%{ transform: translateY(-10px) rotate(2deg);} }
-    .hero h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.05; margin: 0 0 14px; letter-spacing: -.03em; }
-    .hero h1 .hl { color: var(--coral); }
-    .hero p.lead { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); max-width: 620px; margin: 0 auto 30px; }
-    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .pill { display:inline-flex; align-items:center; gap:7px; background: var(--paper2); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 15px; font-size: 14px; font-weight: 600; margin-bottom: 26px; box-shadow: var(--shadow-sm); }
-    .pill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); }
-
-    /* decorative floating crosshairs */
-    .float { position: absolute; opacity: .5; pointer-events: none; }
-    .float svg { display:block; }
-    .f1 { top: 90px; left: 6%; animation: spin 22s linear infinite; }
-    .f2 { top: 210px; right: 7%; animation: spin 30s linear infinite reverse; }
-    .f3 { bottom: 10px; left: 12%; animation: spin 26s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @media (max-width: 680px) { .float { display: none; } }
-
-    /* ---- section ---- */
-    section { padding: 56px 0; }
-    .sec-head { text-align: center; margin-bottom: 40px; }
-    .sec-head h2 { font-size: clamp(28px, 4.5vw, 40px); margin: 0 0 8px; letter-spacing: -.02em; }
-    .sec-head p { color: var(--muted); margin: 0; font-size: 17px; }
-
-    /* ---- feature grid ---- */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card); border: 2.5px solid var(--ink); border-radius: 20px;
-      padding: 24px; box-shadow: var(--shadow);
-      transition: transform .14s ease, box-shadow .14s ease;
-    }
-    .card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--ink); }
-    .card .ic { width: 52px; height: 52px; border-radius: 14px; border: 2.5px solid var(--ink); display: grid; place-items: center; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
-    .card h3 { margin: 0 0 6px; font-size: 20px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
-    .card .badge { display:inline-block; margin-left:8px; font-size:11px; font-family:"Fredoka",sans-serif; font-weight:600; background: var(--sun); color: var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 9px; vertical-align:middle; }
-
-    /* ---- how it works ---- */
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; counter-reset: step; }
-    .step { background: var(--paper2); border: 2.5px solid var(--ink); border-radius: 20px; padding: 26px 22px; box-shadow: var(--shadow-sm); position: relative; }
-    .step .num { counter-increment: step; }
-    .step .num::before { content: counter(step); position: absolute; top: -18px; left: 20px; width: 40px; height: 40px; background: var(--coral); color:#fff; border: 2.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-family:"Fredoka",sans-serif; font-weight: 700; font-size: 20px; box-shadow: 2px 2px 0 var(--ink); }
-    .step h3 { margin: 14px 0 6px; font-size: 19px; }
-    .step p { margin: 0; color: var(--muted); font-size: 15px; }
-
-    /* ---- free vs pro ---- */
-    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    @media (max-width: 640px){ .compare { grid-template-columns: 1fr; } }
-    .plan { background:#fff; border:2.5px solid var(--ink); border-radius:22px; padding:28px; box-shadow: var(--shadow); }
-    .plan.pro { background: linear-gradient(180deg,#fff, #FFF4E6); position: relative; }
-    .plan h3 { margin: 0 0 4px; font-size: 26px; }
-    .plan .price { color: var(--muted); font-size:15px; margin: 0 0 18px; }
-    .plan ul { list-style: none; padding: 0; margin: 0; }
-    .plan li { padding: 8px 0 8px 30px; position: relative; font-size: 15.5px; border-top: 1px dashed #e3ddd0; }
-    .plan li:first-child { border-top: none; }
-    .plan li::before { content: "✓"; position: absolute; left: 0; top: 8px; width: 20px; height: 20px; background: var(--mint); color:#fff; border-radius:50%; display:grid; place-items:center; font-size: 12px; font-weight: 700; }
-    .plan.pro li::before { background: var(--sun); color: var(--ink); }
-    .ribbon { position:absolute; top:-14px; right:22px; background: var(--sun); border:2.5px solid var(--ink); border-radius:999px; padding:3px 14px; font-family:"Fredoka",sans-serif; font-weight:700; font-size:13px; box-shadow:2px 2px 0 var(--ink); }
-
-    /* ---- accessibility note ---- */
-    .note { background: var(--paper2); border: 2.5px dashed var(--ink); border-radius: 20px; padding: 26px 28px; max-width: 760px; margin: 0 auto; }
-    .note h3 { margin: 0 0 8px; font-size: 20px; }
-    .note p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
-    /* ---- final cta ---- */
-    .final { text-align: center; background: var(--ink); color: var(--paper); border-radius: 28px; padding: 54px 26px; box-shadow: var(--shadow); }
-    .final h2 { color: #fff; font-size: clamp(28px, 5vw, 44px); margin: 0 0 10px; }
-    .final p { color: #cfc9bd; margin: 0 0 26px; font-size: 18px; }
-    .final .btn.ghost { background: var(--paper); }
-
-    /* ---- footer ---- */
-    footer { border-top: 2px solid var(--ink); margin-top: 60px; padding: 34px 0; }
-    .foot { display:flex; align-items:center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-    .foot .brand-name { font-size: 20px; }
-    .foot a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
-    .foot a:hover { color: var(--coral-dk); }
-    .foot .links { display:flex; gap: 20px; flex-wrap: wrap; }
-    .copy { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
-      .faq { display: grid; gap: 14px; }
-    .faq details { background:#fff; border:2.5px solid var(--ink); border-radius:16px; padding:16px 20px; box-shadow: var(--shadow-sm); }
-    .faq summary { font-family:"Fredoka",sans-serif; font-weight:600; font-size:18px; cursor:pointer; }
-    .faq p { margin:10px 0 0; color: var(--muted); }
-    .specs { width:100%; border-collapse: separate; border-spacing:0; background:#fff; border:2.5px solid var(--ink); border-radius:16px; overflow:hidden; box-shadow: var(--shadow-sm); }
-    .specs th, .specs td { text-align:left; padding:12px 16px; border-bottom:2px solid var(--paper2); vertical-align:top; }
-    .specs tr:last-child th, .specs tr:last-child td { border-bottom:0; }
-    .specs th { font-family:"Fredoka",sans-serif; font-weight:600; width:42%; }
-  </style>
-
+  <link rel="stylesheet" href="/tappo/tappo.css" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Tappo: Auto Clicker & Tapper",
-    "alternateName": "Tappo",
-    "operatingSystem": "Android 7.0+",
-    "applicationCategory": "UtilitiesApplication",
-    "url": "https://tappolabs.com/tappo/",
-    "downloadUrl": "https://play.google.com/store/apps/details?id=com.tappo.autotapper",
-    "installUrl": "https://play.google.com/store/apps/details?id=com.tappo.autotapper",
-    "image": "https://tappolabs.com/tappo/icon.png",
-    "publisher": { "@type": "Organization", "name": "TappoLabs", "url": "https://tappolabs.com/" },
-    "offers": [
-      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Remove Ads (one-time)", "price": "0.99", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Pro (one-time)", "price": "4.99", "priceCurrency": "USD" }
-    ],
-    "featureList": [
-      "Single-point auto clicker with adjustable speed",
-      "Floating control rail and always-on-top Stop button",
-      "Multi-point taps in sequence or all at once",
-      "Swipe automation, one way or back and forth",
-      "Two-finger pinch and zoom automation",
-      "Gesture recorder with timing-accurate replay",
-      "Random interval and position jitter",
-      "Run timer and stop-after-N limits",
-      "Saved profiles with per-app auto-switch",
-      "No root required"
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "Does Tappo need root?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Tappo works on any phone with Android 7.0 or newer, with no root and no account. Turn on two permissions and you're tapping." } },
-      { "@type": "Question", "name": "Is Tappo a subscription?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Never. Tappo's single-point auto clicker is free forever, with no trial and no time limit. Pro is a one-time $4.99 unlock that gives you every feature with zero ads, and Remove Ads is a one-time $0.99. Pay once, keep it forever." } },
-      { "@type": "Question", "name": "What do I get with Tappo Pro?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Unlimited tap points, swipes, two-finger pinch, the gesture recorder, human-like timing and position randomization, run timers and tap limits, per-app profiles that switch automatically, and no ads." } },
-      { "@type": "Question", "name": "Can Tappo record and replay my gestures?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Hit record, do your taps, holds and swipes, and Tappo replays them with the same timing, on loop, for as long as you want." } },
-      { "@type": "Question", "name": "Why does Tappo need the Accessibility permission?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Android's Accessibility Service is what lets an app tap and swipe for you without root. Tappo uses it only to perform the gestures you set up." } },
-      { "@type": "Question", "name": "What is a Tappo profile?",
-        "acceptedAnswer": { "@type": "Answer", "text": "A profile saves your whole setup under a name: your tap points, whether you're tapping, swiping or pinching, the speed, timers, limits and randomization. Load it from the Profiles menu in one tap, or link it to an app and Tappo loads it automatically whenever you open that app." } }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://tappolabs.com/tappo/#app",
+      "name": "Auto Tapper - Tappo",
+      "alternateName": "Tappo",
+      "description": "Android auto clicker for automatic tapping, multi-point taps, swipes, pinch gestures and gesture recording, without root.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android 7.0 or later",
+      "softwareRequirements": "Android 7.0 or later",
+      "url": "https://tappolabs.com/tappo/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.tappo.autotapper",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.tappo.autotapper",
+      "image": "https://tappolabs.com/tappo/icon.png",
+      "publisher": {
+        "@id": "https://tappolabs.com/#org"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Remove Ads (one-time purchase)",
+          "price": "0.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro (one-time purchase)",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        }
+      ],
+      "featureList": [
+        "Automatic tapping with adjustable speed",
+        "Multi-point tapping in sequence or all at once",
+        "Swipe automation",
+        "Two-finger pinch automation",
+        "Gesture recording and playback",
+        "Floating controls with an always-on-top Stop button",
+        "Saved profiles with per-app auto-switch",
+        "Timing and position randomization",
+        "Run timers and tap limits",
+        "No root required"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://tappolabs.com/#org",
+      "name": "TappoLabs",
+      "url": "https://tappolabs.com/",
+      "logo": "https://tappolabs.com/favicon.svg",
+      "email": "TappoLabs@gmail.com"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TappoLabs",
+          "item": "https://tappolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tappo",
+          "item": "https://tappolabs.com/tappo/"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
   <header>
-    <nav class="nav">
-      <a class="brand" href="#top">
-        <img src="icon.png" alt="Tappo icon" />
+    <nav class="nav" aria-label="Tappo">
+      <a class="brand" href="/tappo/" aria-current="page">
+        <img src="/tappo/icon.png" alt="" width="40" height="40" />
         <span class="brand-name">Tappo</span>
       </a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.tappo.autotapper" target="_blank" rel="noopener">Get it on Play ▸</a>
+      <div class="nav-links">
+        <a class="txt" href="/tappo/features/">Features</a>
+        <a class="txt" href="/tappo/faq/">FAQ</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.tappo.autotapper" target="_blank" rel="noopener">Get it on Play</a>
+      </div>
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main">
     <!-- HERO -->
     <section class="hero">
       <div class="wrap">
@@ -242,13 +133,13 @@
         <span class="float f2"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#5AA9E6" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
         <span class="float f3"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#4FC7A6" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
 
-        <img class="hero-logo" src="icon.png" alt="Tappo app icon" />
-        <div><span class="pill"><span class="dot"></span> Android · Free to use</span></div>
-        <h1>Repetitive tapping,<br /><span class="hl">handled for you.</span></h1>
-        <p class="lead">Tappo places friendly crosshair targets over any app and auto-injects taps, swipes, and pinches — precise, adjustable, and easy to stop.</p>
+        <img class="hero-logo" src="/tappo/icon.png" alt="Tappo app icon" width="118" height="118" />
+        <div><span class="pill"><span class="dot"></span> Android 7.0+ · No root · Free to use</span></div>
+        <h1>Tappo: <span class="hl">Auto Clicker for Android</span></h1>
+        <p class="lead">Tappo is an Android auto-clicker that automates repetitive taps, swipes, and gestures without root access. Create multi-point tap sequences, record gestures, save automation profiles, and control everything using a floating panel.</p>
         <div class="cta-row">
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.tappo.autotapper" target="_blank" rel="noopener">Download on Google Play</a>
-          <a class="btn ghost" href="#features">See features</a>
+          <a class="btn ghost" href="/tappo/features/">Explore all features</a>
         </div>
       </div>
     </section>
@@ -257,39 +148,45 @@
     <section id="features">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Everything an auto-tapper should do</h2>
-          <p>Simple by default. Powerful when you need it.</p>
+          <h2>Everything an auto clicker should do</h2>
+          <p>Simple by default. Powerful when you need it. <a href="/tappo/features/">See every Tappo feature explained</a>.</p>
         </div>
         <div class="grid">
           <div class="card">
             <div class="ic" style="background:var(--coral)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
             <h3>Place tap points</h3>
             <p>Drag crosshair targets anywhere on screen. Tap one spot, or many in sequence or all at once.</p>
+            <p style="margin-top:10px;"><a href="/tappo/features/#multi-point-tapping">How multi-point tapping works</a></p>
           </div>
           <div class="card">
             <div class="ic" style="background:var(--sky)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></div>
             <h3>Speed &amp; run limits</h3>
             <p>Dial in the interval, then stop after a timer or a set number of taps.</p>
+            <p style="margin-top:10px;"><a href="/tappo/features/#automation-timers">How run timers and limits work</a></p>
           </div>
           <div class="card">
             <div class="ic" style="background:var(--mint)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 12c4-6 12-6 16 0"/><path d="M4 12c4 6 12 6 16 0"/></svg></div>
             <h3>Swipes &amp; pinches <span class="badge">Pro</span></h3>
-            <p>Go beyond taps with directional swipes and two-finger pinch gestures.</p>
+            <p>Go beyond taps with swipe routes and two-finger pinch gestures.</p>
+            <p style="margin-top:10px;"><a href="/tappo/features/#swipe-automation">How swipe and pinch automation work</a></p>
           </div>
           <div class="card">
             <div class="ic" style="background:var(--sun)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B1A17" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg></div>
             <h3>Record &amp; replay <span class="badge">Pro</span></h3>
-            <p>Record a real gesture sequence with natural timing, then play it back on loop.</p>
+            <p>Record your real taps, holds and swipes, then replay them with the same timing, on loop.</p>
+            <p style="margin-top:10px;"><a href="/tappo/features/#gesture-recording">How Tappo records and replays gestures</a></p>
           </div>
           <div class="card">
             <div class="ic" style="background:var(--coral)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
-            <h3>Per-app profiles <span class="badge">Pro</span></h3>
+            <h3>Profiles <span class="badge">Pro</span></h3>
             <p>Save a whole setup (tap points, gesture, speed, timers) under a name and load it in one tap. Link it to an app and it loads itself when you open that app.</p>
+            <p style="margin-top:10px;"><a href="/tappo/features/#saved-profiles">What a Tappo profile saves</a></p>
           </div>
           <div class="card">
             <div class="ic" style="background:var(--sky)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 3v9M8 7l4-4 4 4"/><path d="M5 14v5a1 1 0 001 1h12a1 1 0 001-1v-5"/></svg></div>
             <h3>Randomization <span class="badge">Pro</span></h3>
-            <p>Add jitter to timing and coordinates so runs feel less mechanical.</p>
+            <p>Add human-like variation to tap timing and position so runs feel less mechanical.</p>
+            <p style="margin-top:10px;"><a href="/tappo/features/#timing-randomization">How timing randomization works</a></p>
           </div>
         </div>
       </div>
@@ -300,31 +197,31 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Three taps to running</h2>
-          <p>No setup headaches — grant access once and go.</p>
+          <p>No root, no account. Grant access once and go.</p>
         </div>
         <div class="steps">
-          <div class="step"><div class="num"></div><h3>Enable access</h3><p>Turn on the accessibility &amp; overlay permissions so Tappo can draw targets and inject taps.</p></div>
+          <div class="step"><div class="num"></div><h3>Enable access</h3><p>Turn on the Accessibility and "display over other apps" permissions so Tappo can show its targets and perform taps.</p></div>
           <div class="step"><div class="num"></div><h3>Place &amp; tune</h3><p>Drop your tap points, then set the speed and how long it should keep going.</p></div>
-          <div class="step"><div class="num"></div><h3>Start &amp; stop</h3><p>Hit start. A floating Stop button always sits on top so you're in control.</p></div>
+          <div class="step"><div class="num"></div><h3>Start &amp; stop</h3><p>Press GO. A floating Stop button always sits on top, so you're in control.</p></div>
         </div>
       </div>
     </section>
 
     <!-- FREE VS PRO -->
-    <section>
+    <section id="pricing">
       <div class="wrap">
         <div class="sec-head">
           <h2>Free to use, Pro to go further</h2>
-          <p>One-time unlock. No subscription.</p>
+          <p>One-time unlock. No subscription, ever.</p>
         </div>
         <div class="compare">
           <div class="plan">
             <h3>Free</h3>
-            <p class="price">Always free</p>
+            <p class="price">Free forever, no trial</p>
             <ul>
-              <li>Single tap point</li>
-              <li>Repeating tap loop with adjustable speed</li>
-              <li>Floating controls &amp; emergency stop</li>
+              <li>Single-point auto clicker</li>
+              <li>Adjustable tap speed</li>
+              <li>Floating controls &amp; emergency Stop</li>
               <li>Go ad-free anytime for $0.99, one-time</li>
             </ul>
           </div>
@@ -333,19 +230,21 @@
             <h3>Pro</h3>
             <p class="price">$4.99 one-time · ad-free</p>
             <ul>
-              <li>Multiple tap points</li>
+              <li>Unlimited tap points</li>
               <li>Swipe &amp; pinch gestures</li>
               <li>Gesture recording &amp; playback</li>
-              <li>Per-app profiles &amp; auto-switch</li>
-              <li>Timing &amp; coordinate randomization</li>
-              <li>Target size &amp; opacity, run limits</li>
+              <li>Profiles &amp; per-app auto-switch</li>
+              <li>Timing &amp; position randomization</li>
+              <li>Run timers, tap limits, tap duration</li>
+              <li>Target size &amp; opacity</li>
             </ul>
           </div>
         </div>
+        <p style="text-align:center; color:var(--muted); margin:18px 0 0; font-size:14.5px;">Prices in US dollars. Google Play shows the price for your country. <a href="/tappo/faq/#free">Compare Free and Pro in detail</a>.</p>
       </div>
     </section>
 
-    <!-- SPECS -->
+    <!-- AT A GLANCE -->
     <section style="padding-top:0;">
       <div class="wrap">
         <div class="sec-head">
@@ -353,42 +252,42 @@
           <p>The facts, in one place.</p>
         </div>
         <table class="specs">
-          <tr><th scope="row">App name</th><td>Tappo: Auto Clicker &amp; Tapper</td></tr>
-          <tr><th scope="row">Platform</th><td>Android 7.0 and above</td></tr>
+          <tr><th scope="row">App name</th><td>Auto Tapper - Tappo</td></tr>
+          <tr><th scope="row">Category</th><td>Android auto clicker</td></tr>
+          <tr><th scope="row">Platform</th><td>Android 7.0 and newer</td></tr>
           <tr><th scope="row">Root required</th><td>No</td></tr>
-          <tr><th scope="row">Pricing model</th><td>Free forever, with one-time upgrades. No subscription, ever.</td></tr>
+          <tr><th scope="row">Account needed</th><td>No</td></tr>
+          <tr><th scope="row">Pricing model</th><td>Free forever, with one-time upgrades. No subscription.</td></tr>
           <tr><th scope="row">Remove Ads</th><td>$0.99, one-time</td></tr>
           <tr><th scope="row">Pro</th><td>$4.99, one-time. Every feature, zero ads.</td></tr>
-          <tr><th scope="row">Gestures</th><td>Multi-point taps, swipes, two-finger pinch, recorded gestures</td></tr>
-          <tr><th scope="row">Human-like jitter</th><td>Random interval and position</td></tr>
-          <tr><th scope="row">Account needed</th><td>No</td></tr>
+          <tr><th scope="row">Gestures</th><td>Taps, multi-point taps, swipes, two-finger pinch, recorded gestures</td></tr>
+          <tr><th scope="row">Developer</th><td>TappoLabs</td></tr>
         </table>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" style="padding-top:0;">
+    <!-- PERMISSIONS & PRIVACY -->
+    <section id="privacy" style="padding-top:0;">
       <div class="wrap">
-        <div class="sec-head">
-          <h2>Questions, answered</h2>
-        </div>
-        <div class="faq">
-          <details open><summary>Does Tappo need root?</summary><p>No. Tappo works on any phone with Android 7.0 or newer, with no root and no account. Turn on two permissions and you're tapping.</p></details>
-          <details><summary>Is Tappo a subscription?</summary><p>Never. Tappo's single-point auto clicker is free forever, with no trial and no time limit. Pro is a one-time $4.99 unlock that gives you every feature with zero ads, and Remove Ads is a one-time $0.99. Pay once, keep it forever.</p></details>
-          <details><summary>What do I get with Tappo Pro?</summary><p>Unlimited tap points, swipes, two-finger pinch, the gesture recorder, human-like timing and position randomization, run timers and tap limits, per-app profiles that switch automatically, and no ads.</p></details>
-          <details><summary>Can Tappo record and replay my gestures?</summary><p>Yes. Hit record, do your taps, holds and swipes, and Tappo replays them with the same timing, on loop, for as long as you want.</p></details>
-          <details><summary>Why does Tappo need the Accessibility permission?</summary><p>Android's Accessibility Service is what lets an app tap and swipe for you without root. Tappo uses it only to perform the gestures you set up.</p></details>
-          <details><summary>What is a Tappo profile?</summary><p>A profile saves your whole setup under a name: your tap points, whether you're tapping, swiping or pinching, the speed, timers, limits and randomization. Load it from the Profiles menu in one tap, or link it to an app and Tappo loads it automatically whenever you open that app.</p></details>
+        <div class="note">
+          <h2 style="margin:0 0 8px; font-size:22px;">Permissions and privacy</h2>
+          <p>Tappo uses Android's Accessibility Service only to perform the taps, swipes and pinches you set up, and "display over other apps" to show its floating controls. It has no screen capture and does not read screen content. Your profiles and recordings stay on your phone. The free version shows ads from Google AdMob, as described in the <a href="https://tappolabs.github.io/tappo-privacy/">Tappo privacy policy</a>. <a href="/tappo/faq/#permissions">Read what each Tappo permission does and how to turn it off</a>.</p>
         </div>
       </div>
     </section>
 
-    <!-- ACCESSIBILITY NOTE -->
-    <section style="padding-top:0;">
+    <!-- QUICK ANSWERS -->
+    <section id="faq" style="padding-top:0;">
       <div class="wrap">
-        <div class="note">
-          <h3>Built as an assistive tool</h3>
-          <p>Tappo uses Android's Accessibility API to help with repetitive and hands-free tapping — useful for accessibility needs and tedious manual tasks. Please use it responsibly and follow the terms of any app you use it with.</p>
+        <div class="sec-head">
+          <h2>Quick answers</h2>
+          <p><a href="/tappo/faq/">Read all Tappo questions and answers</a></p>
+        </div>
+        <div class="home-faq">
+          <article class="qa"><h3>Does Tappo need root?</h3><p>No. Tappo works on Android 7.0 and newer without root, using Android's Accessibility API.</p></article>
+          <article class="qa"><h3>Is Tappo free?</h3><p>Yes. The single-point auto clicker is free forever. Pro is a one-time $4.99 unlock with every feature and no ads. There is no subscription.</p></article>
+          <article class="qa"><h3>Can Tappo record gestures?</h3><p>Yes. Tappo Pro records your real taps, long presses and swipes and replays them with the same timing. <a href="/tappo/features/#gesture-recording">Learn how Tappo records and replays Android gestures</a>.</p></article>
+          <article class="qa"><h3>Where can I download Tappo?</h3><p>On <a href="https://play.google.com/store/apps/details?id=com.tappo.autotapper">Google Play</a>, as Auto Tapper - Tappo.</p></article>
         </div>
       </div>
     </section>
@@ -398,8 +297,8 @@
       <div class="wrap">
         <div class="final">
           <h2>Give your thumb a break.</h2>
-          <p>Download Tappo and let it do the tapping.</p>
-          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.tappo.autotapper" target="_blank" rel="noopener">Get it on Google Play ▸</a>
+          <p>Download Tappo and let it do the tapping. Please follow the terms of any app or game you use it with.</p>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.tappo.autotapper" target="_blank" rel="noopener">Get it on Google Play</a>
         </div>
       </div>
     </section>
@@ -408,18 +307,19 @@
   <footer>
     <div class="wrap">
       <div class="foot">
-        <a class="brand" href="#top"><img src="icon.png" alt="" style="width:34px;height:34px;border:2px solid var(--ink);border-radius:9px;box-shadow:2px 2px 0 var(--ink);" /><span class="brand-name">Tappo</span></a>
-        <div class="links">
+        <a class="brand" href="/tappo/"><img src="/tappo/icon.png" alt="" width="34" height="34" loading="lazy" style="width:34px;height:34px;border:2px solid var(--ink);border-radius:9px;box-shadow:2px 2px 0 var(--ink);" /><span class="brand-name">Tappo</span></a>
+        <nav class="links" aria-label="Footer">
+          <a href="/tappo/">Tappo home</a>
+          <a href="/tappo/features/">Features</a>
+          <a href="/tappo/faq/">FAQ</a>
           <a href="https://play.google.com/store/apps/details?id=com.tappo.autotapper" target="_blank" rel="noopener">Google Play</a>
           <a href="https://tappolabs.github.io/tappo-privacy/" target="_blank" rel="noopener">Privacy policy</a>
           <a href="https://tappolabs.com/">TappoLabs</a>
           <a href="mailto:TappoLabs@gmail.com">Contact</a>
-        </div>
+        </nav>
       </div>
-      <p class="copy">© <span id="yr">2026</span> TappoLabs. Made for Android.</p>
+      <p class="copy">© 2026 TappoLabs. Made for Android.</p>
     </div>
   </footer>
-
-  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
