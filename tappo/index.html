@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tappo — Auto Tapper for Android</title>
+  <title>Tappo: Auto Clicker &amp; Tapper for Android</title>
   <meta name="description" content="Tappo automates repetitive taps, swipes, and pinches on your Android device — a friendly assistive auto-clicker with recording, per-app profiles, and precise controls." />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Tappo — Auto Tapper for Android" />
+  <meta property="og:title" content="Tappo: Auto Clicker &amp; Tapper for Android" />
   <meta property="og:description" content="Automate repetitive taps, swipes, and pinches. A friendly assistive auto-clicker for Android." />
   <link rel="canonical" href="https://tappolabs.com/tappo/" />
   <meta property="og:type" content="website" />
@@ -160,7 +160,68 @@
     .foot a:hover { color: var(--coral-dk); }
     .foot .links { display:flex; gap: 20px; flex-wrap: wrap; }
     .copy { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
+      .faq { display: grid; gap: 14px; }
+    .faq details { background:#fff; border:2.5px solid var(--ink); border-radius:16px; padding:16px 20px; box-shadow: var(--shadow-sm); }
+    .faq summary { font-family:"Fredoka",sans-serif; font-weight:600; font-size:18px; cursor:pointer; }
+    .faq p { margin:10px 0 0; color: var(--muted); }
+    .specs { width:100%; border-collapse: separate; border-spacing:0; background:#fff; border:2.5px solid var(--ink); border-radius:16px; overflow:hidden; box-shadow: var(--shadow-sm); }
+    .specs th, .specs td { text-align:left; padding:12px 16px; border-bottom:2px solid var(--paper2); vertical-align:top; }
+    .specs tr:last-child th, .specs tr:last-child td { border-bottom:0; }
+    .specs th { font-family:"Fredoka",sans-serif; font-weight:600; width:42%; }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tappo: Auto Clicker & Tapper",
+    "alternateName": "Tappo",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "UtilitiesApplication",
+    "url": "https://tappolabs.com/tappo/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.tappo.autotapper",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.tappo.autotapper",
+    "image": "https://tappolabs.com/tappo/icon.png",
+    "publisher": { "@type": "Organization", "name": "TappoLabs", "url": "https://tappolabs.com/" },
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Remove Ads (one-time)", "price": "0.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro (one-time)", "price": "4.99", "priceCurrency": "USD" }
+    ],
+    "featureList": [
+      "Single-point auto clicker with adjustable speed (free)",
+      "Floating control rail and always-on-top Stop button (free)",
+      "Multi-point taps in sequence or all at once (Pro)",
+      "Swipe automation, one way or back and forth (Pro)",
+      "Two-finger pinch and zoom automation (Pro)",
+      "Gesture recorder with timing-accurate replay (Pro)",
+      "Random interval and position jitter (Pro)",
+      "Run timer and stop-after-N limits (Pro)",
+      "Saved profiles with per-app auto-switch (Pro)",
+      "No root required"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does Tappo need root?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Tappo works on Android 7.0 and above without root. It uses Android's Accessibility Service to perform the gestures you set up and an overlay permission to show its floating controls." } },
+      { "@type": "Question", "name": "Is Tappo a subscription?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Tappo is free to start. Remove Ads is a one-time $0.99 purchase and Pro is a one-time $4.99 purchase that includes every Pro feature and no ads. Prices may vary by country." } },
+      { "@type": "Question", "name": "What is free and what needs Pro?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The free version gives you a single-point auto clicker with adjustable speed, the floating control rail and the Stop button. Pro adds multiple tap points, swipes, pinch gestures, the gesture recorder, random timing and position, run limits, profiles with per-app auto-switch, and removes ads." } },
+      { "@type": "Question", "name": "Does Tappo read or capture my screen?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Tappo has no screen capture or image recognition. It taps at the positions and timing you set. Your profiles, recordings and settings are stored on your phone." } },
+      { "@type": "Question", "name": "What does Tappo do with the Accessibility permission?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tappo uses the Accessibility Service only to perform the taps, swipes and pinches you configure. It does not read screen content. If you turn on per-app profiles, it checks the name of the app in the foreground on your device only. It does not collect or share personal data through this permission." } },
+      { "@type": "Question", "name": "Does Tappo show ads or collect data?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tappo has no accounts and no servers of its own. The free version shows one short ad per session from Google AdMob, which collects ad-related data as described in the privacy policy. Buying Remove Ads or Pro turns ads off." } }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header>
@@ -203,12 +264,12 @@
           <div class="card">
             <div class="ic" style="background:var(--coral)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
             <h3>Place tap points</h3>
-            <p>Drag crosshair targets anywhere on screen. Tap one spot or many at once.</p>
+            <p>Drag crosshair targets anywhere on screen. One spot is free; many spots, in sequence or all at once, come with Pro.</p>
           </div>
           <div class="card">
             <div class="ic" style="background:var(--sky)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></div>
             <h3>Speed &amp; run limits</h3>
-            <p>Dial in the interval, then stop after a timer or a set number of iterations.</p>
+            <p>Dial in the interval. With Pro, stop after a timer or a set number of taps.</p>
           </div>
           <div class="card">
             <div class="ic" style="background:var(--mint)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 12c4-6 12-6 16 0"/><path d="M4 12c4 6 12 6 16 0"/></svg></div>
@@ -264,12 +325,13 @@
               <li>Single tap point</li>
               <li>Repeating tap loop with adjustable speed</li>
               <li>Floating controls &amp; emergency stop</li>
+              <li>One short ad per session (remove it for $0.99, one-time)</li>
             </ul>
           </div>
           <div class="plan pro">
             <span class="ribbon">★ Pro</span>
             <h3>Pro</h3>
-            <p class="price">One-time unlock · ad-free</p>
+            <p class="price">$4.99 one-time · ad-free</p>
             <ul>
               <li>Multiple tap points</li>
               <li>Swipe &amp; pinch gestures</li>
@@ -279,6 +341,45 @@
               <li>Target size &amp; opacity, run limits</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section style="padding-top:0;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Tappo at a glance</h2>
+          <p>The facts, in one place.</p>
+        </div>
+        <table class="specs">
+          <tr><th scope="row">App name</th><td>Tappo: Auto Clicker &amp; Tapper</td></tr>
+          <tr><th scope="row">Platform</th><td>Android 7.0 and above</td></tr>
+          <tr><th scope="row">Root required</th><td>No</td></tr>
+          <tr><th scope="row">Pricing model</th><td>Free, with one-time purchases. No subscription.</td></tr>
+          <tr><th scope="row">Remove Ads</th><td>$0.99, one-time</td></tr>
+          <tr><th scope="row">Pro</th><td>$4.99, one-time, includes no ads</td></tr>
+          <tr><th scope="row">Gestures</th><td>Taps (free: one point; Pro: many), swipes, two-finger pinch, recorded gestures (Pro)</td></tr>
+          <tr><th scope="row">Human-like jitter</th><td>Random interval and position (Pro)</td></tr>
+          <tr><th scope="row">Screen capture</th><td>None. Tappo taps at positions you set.</td></tr>
+          <tr><th scope="row">Where your setups live</th><td>On your phone. No accounts, no Tappo servers.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="padding-top:0;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq">
+          <details open><summary>Does Tappo need root?</summary><p>No. Tappo works on Android 7.0 and above without root. It uses Android's Accessibility Service to perform the gestures you set up and an overlay permission to show its floating controls.</p></details>
+          <details><summary>Is Tappo a subscription?</summary><p>No. Tappo is free to start. Remove Ads is a one-time $0.99 purchase and Pro is a one-time $4.99 purchase that includes every Pro feature and no ads. Prices may vary by country.</p></details>
+          <details><summary>What is free and what needs Pro?</summary><p>The free version gives you a single-point auto clicker with adjustable speed, the floating control rail and the Stop button. Pro adds multiple tap points, swipes, pinch gestures, the gesture recorder, random timing and position, run limits, profiles with per-app auto-switch, and removes ads.</p></details>
+          <details><summary>Does Tappo read or capture my screen?</summary><p>No. Tappo has no screen capture or image recognition. It taps at the positions and timing you set. Your profiles, recordings and settings are stored on your phone.</p></details>
+          <details><summary>What does Tappo do with the Accessibility permission?</summary><p>Tappo uses the Accessibility Service only to perform the taps, swipes and pinches you configure. It does not read screen content. If you turn on per-app profiles, it checks the name of the app in the foreground on your device only. It does not collect or share personal data through this permission.</p></details>
+          <details><summary>Does Tappo show ads or collect data?</summary><p>Tappo has no accounts and no servers of its own. The free version shows one short ad per session from Google AdMob, which collects ad-related data as described in the <a href="https://tappolabs.github.io/tappo-privacy/" target="_blank" rel="noopener">privacy policy</a>. Buying Remove Ads or Pro turns ads off.</p></details>
         </div>
       </div>
     </section>
